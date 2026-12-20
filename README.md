@@ -231,7 +231,7 @@ managed by release maintainers.
 
 | Change | What changed |
 | --- | --- |
-| Ingengo rebrand | The app moved from Budgetify branding to Ingengo and now points to the Ingengo API production hostname. |
+| Ingengo rebrand | The app uses Ingengo branding and the Ingengo API production hostname. |
 | iOS simulator setup | The accessory extension entitlement filename was aligned with its Xcode signing settings. Local setup documents the required `.env` asset. |
 | Payment-message inbox | The inbox gained clearer filters, a dedicated Shortcut setup card, and a matching phone-connection icon and button label. |
 | Send Money categories | Airtime, Personal care, Travel, Savings, and Loan repayment joined the existing categories, bringing the picker to 16. The app and API use the same category identifiers. |
