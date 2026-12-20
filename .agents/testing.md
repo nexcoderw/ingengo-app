@@ -2,7 +2,7 @@
 
 ## Execution Policy
 
-Do not run formatting, analysis, tests, builds, dependency installation, or the application unless the user explicitly asks. When implementation is complete, provide the exact commands for the user to run.
+Humans run formatting, analysis, tests, builds, dependency installation and the application. When implementation is complete, provide the exact commands for the user to run.
 
 Recommended validation order:
 

@@ -1,25 +1,21 @@
-# Ingengo Flutter Agent Rules
+# Mandatory Ingengo Flutter instructions
 
-These instructions apply to the entire `app` project.
+Before editing anything in `nexcoderw/ingengo-app`, read [Git and PR rules](.agents/git.md)
+and [security rules](.agents/security.md). Apply them to every change, including documentation,
+rule updates and review fixes. Do not rely on automatic discovery.
 
-Before changing code, read the rule documents relevant to the task from the
-`.agents/` directory:
-
-- `.agents/folder-structure.md` for ownership and dependency boundaries.
-- `.agents/coding-standards.md` for Dart, Flutter, UI, and API conventions.
-- `.agents/security.md` for secrets, authentication, storage, and network safety.
-- `.agents/environment.md` for runtime configuration.
-- `.agents/testing.md` for validation expectations.
-- `.agents/git.md` before editing and for branch, commit, and pull request handoffs.
-
-## Required Workflow
-
-1. Preserve unrelated user changes and inspect the working tree before editing.
-2. Keep changes inside this Flutter project unless the user explicitly expands the scope.
-3. Do not run formatting, analysis, tests, builds, dependency installation, or application processes unless the user explicitly asks. Provide the exact commands for the user to run.
-4. Use feature-first architecture and remove stale imports, routes, dependencies, tests, and platform configuration when deleting a feature.
-5. Never read, print, modify, or commit real secrets from `.env` files.
-6. Use read-only Git commands. Follow `.agents/git.md` for the pre-edit branch report, one commit
-   command pair per changed file, and the complete PR handoff.
-
-When instructions conflict, the user's current request takes precedence.
+1. Inspect local status, tracking branch, unpushed work and relevant files. Give the
+   pre-edit branch report required by the Git rules. Preserve unrelated work. Stay in
+   this repository unless the user explicitly expands the scope.
+2. Before changing code read [folder structure](.agents/folder-structure.md),
+   [coding standards](.agents/coding-standards.md) and [testing](.agents/testing.md).
+   Read [environment configuration](.agents/environment.md) for configuration, networking
+   or platform changes. Keep feature ownership intact and remove obsolete references,
+   routes, tests, dependencies and platform settings when removing a feature.
+3. Agents may inspect, edit in scope and review diffs using read-only Git. Humans run
+   installs, code generation, formatting, analysis, tests, builds, apps, emulators,
+   containers, CI, signing, releases and all Git writes. Never invoke these indirectly
+   or edit lockfiles by hand. Never read, print, modify or commit real environment files.
+4. Review the final diff against the applicable rules. Report gaps, assumptions and
+   actual checks. Provide exact human commands, one commit per file and the full PR
+   handoff directly in the response. Pending verification requires a draft.

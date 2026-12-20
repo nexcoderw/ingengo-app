@@ -8,7 +8,7 @@ Security requirements apply to Dart code, platform configuration, assets, logs, 
 - Keep only safe placeholders in example environment files.
 - Do not print secrets in terminal output, logs, exceptions, screenshots, fixtures, or commit messages.
 - Treat Google client secrets and backend service keys as server-side values. The Flutter client may contain only identifiers intended for public clients.
-- Rotate a secret immediately if it is exposed in Git history, logs, screenshots, or chat.
+- If a secret is exposed, stop sharing it, alert the owner privately and require immediate human revocation or rotation. Never repeat the value in a report.
 
 ## Authentication and Sessions
 
@@ -31,7 +31,23 @@ Security requirements apply to Dart code, platform configuration, assets, logs, 
 - Collect and display only data required for the active flow.
 - Avoid retaining financial or identity data in widget logs, debug output, or unencrypted caches.
 - Never expose another user's data through shared state or incorrectly reused controllers.
-- Redact email addresses, IDs, balances, and tokens from diagnostic output whenever they are not required.
+- Always redact email addresses, IDs, balances, tokens, raw messages and payment references from diagnostics, crash reports, analytics and PR evidence.
+
+## Financial Messages and Account Boundaries
+
+- Request message access only for an explicit user action with a clear purpose. Respect denial and revocation. Never upload unrelated messages or retain raw text beyond the approved flow.
+- Treat messages, deep links, platform callbacks and API responses as untrusted. Validate routes, types, lengths, amounts and currencies. Never treat a parsed message as proof of payment.
+- Keep Shortcut credentials separate from account tokens. Reveal a new credential only during explicit setup. Never cache it in preferences, include it in links or copy it automatically.
+- Enforce authorization on the server. Hiding a button cannot grant or revoke access. Clear account-specific caches and controllers on sign-out or account change and discard late responses from the previous session.
+- Never forward credentials across origins on redirects. Do not bypass certificate checks or fall back to insecure storage.
+- Prevent repeated submissions while a request is pending. Retry financial writes only under a documented API idempotency contract. Reconcile an uncertain outcome before resubmitting.
+
+## Required Verification
+
+For affected flows, add deterministic tests with synthetic values for expired sessions,
+account switching during requests, malformed messages, permission denial, duplicate taps,
+failed requests and safe error display. Document remaining device checks by platform.
+Keep the PR in draft while required evidence is missing.
 
 ## Platform Configuration
 
